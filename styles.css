@@ -1,0 +1,285 @@
+@import url("https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;500;700&display=swap");
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    background-image: url(birthday.MishImage.jpeg);
+    color: #ffd1f2;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    overflow-y: auto;
+    text-align: center;
+    position: relative;
+    padding: 20px 12px;
+}
+
+.container {
+    position: relative;
+    z-index: 10;
+    padding: 20px;
+    max-width: 700px;
+    width: 100%;
+}
+
+h1 {
+    font-family: "Dancing Script", cursive;
+    font-size: 48px;
+    margin-bottom: 10px;
+    color: #ff66b2;
+    text-shadow: 0 0 15px #ff66b2, 0 0 30px #ff3399;
+}
+
+.subtitle {
+    font-size: 18px;
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+.candle-area {
+    margin: 30px auto 25px;
+    position: relative;
+    width: 220px;
+    height: 160px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.cake {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 180px;
+    height: 90px;
+    background: linear-gradient(#ff66b2, #ff3399);
+    border-radius: 10px 10px 0 0;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+}
+
+.cake::before {
+    content: "";
+    position: absolute;
+    top: -20px;
+    left: 10px;
+    right: 10px;
+    height: 25px;
+    background: #ffe6f2;
+    border-radius: 10px;
+}
+
+.candle {
+    position: absolute;
+    bottom: 90px;
+    width: 12px;
+    height: 50px;
+    background: linear-gradient(#ffd700, #ffb300);
+    border-radius: 4px;
+    transform: translateX(-50%);
+}
+
+.candle1 {
+    left: 25%;
+}
+
+.candle2 {
+    left: 50%;
+}
+
+.candle3 {
+    left: 75%;
+}
+
+.flame {
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 14px;
+    height: 22px;
+    background: radial-gradient(ellipse at bottom, #ffff66, #ff9900, #ff3300);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    filter: blur(1px);
+    animation: flicker 0.8s infinite alternate;
+    transition: opacity 0.6s ease;
+}
+
+.flame.off {
+    opacity: 0;
+    animation: none;
+}
+
+@keyframes flicker {
+    0% {
+        transform: translateX(-50%) scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateX(-50%) scale(0.9);
+        opacity: 0.85;
+    }
+}
+
+.instruction {
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: #ffe6f2;
+}
+
+.countdown {
+    font-size: 72px;
+    font-weight: 700;
+    color: #ff66b2;
+    text-shadow: 0 0 20px #ff66b2, 0 0 40px #ff3399;
+    min-height: 90px;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.countdown.show {
+    opacity: 1;
+}
+
+.wish-area {
+    margin-top: 25px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.wish-area.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.wish-title {
+    font-family: "Dancing Script", cursive;
+    font-size: 36px;
+    color: #ff66b2;
+    margin-bottom: 15px;
+    text-shadow: 0 0 15px #ff66b2;
+}
+
+.wish-text {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #000
+}
+
+.start-btn {
+    margin-top: 30px;
+    padding: 14px 28px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #1a0524;
+    background: linear-gradient(#ff99cc, #ff66b2);
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(255, 102, 178, 0.4);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+.start-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 25px rgba(255, 102, 178, 0.6);
+}
+
+.start-btn:active {
+    transform: scale(0.97);
+    box-shadow: 0 5px 14px rgba(255, 102, 178, 0.5);
+    filter: brightness(0.98);
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #ff66b2;
+    animation: fall linear forwards;
+    z-index: 5;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+    }
+}
+
+.hidden {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 38px;
+    }
+
+    .subtitle {
+        font-size: 16px;
+        margin-bottom: 22px;
+    }
+
+    .instruction {
+        font-size: 18px;
+    }
+
+    .countdown {
+        font-size: 56px;
+        min-height: 70px;
+    }
+
+    .wish-title {
+        font-size: 30px;
+    }
+
+    .wish-text {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 14px 10px;
+    }
+
+    .container {
+        padding: 14px 10px 20px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    .candle-area {
+        width: 190px;
+        height: 140px;
+    }
+
+    .cake {
+        width: 155px;
+        height: 80px;
+    }
+
+    .candle {
+        bottom: 80px;
+        height: 44px;
+    }
+
+    .start-btn {
+        width: 100%;
+        font-size: 17px;
+        padding: 14px 18px;
+    }
+}
